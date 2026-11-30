@@ -1,26 +1,26 @@
 
 
-\# Работа с долгоживущими процессами
+# Работа с долгоживущими процессами
 
 
 
-\## Используемое окружение
+## Используемое окружение
 
 
 
-\- Основная операционная система: Windows.
+- Основная операционная система: Windows.
 
-\- Виртуальная машина: QEMU.
+- Виртуальная машина: QEMU.
 
-\- Гостевая операционная система: Ubuntu Server 26.04.1 LTS.
+- Гостевая операционная система: Ubuntu Server 26.04.1 LTS.
 
-\- Подключение к серверу: SSH через порт 2223.
+- Подключение к серверу: SSH через порт 2223.
 
-\- Командная оболочка: Bash.
+- Командная оболочка: Bash.
 
 
 
-\## 1. Создание тестовой программы
+## 1. Создание тестовой программы
 
 
 
@@ -30,15 +30,15 @@
 
 ```bash
 
-\#!/usr/bin/bash
+#!/usr/bin/bash
 
 
 
 while true; do
 
-&#x20;   echo "I am still alive"
+    echo "I am still alive"
 
-&#x20;   sleep 1
+    sleep 1
 
 done
 
@@ -76,11 +76,11 @@ ls -l alive.sh
 
 
 
-!\[Создание скрипта](screenshots/01\_create\_script.png)
+![Создание скрипта](screenshots/01_create_script.png)
 
 
 
-\## 2. Проверка работы программы
+## 2. Проверка работы программы
 
 
 
@@ -100,7 +100,7 @@ ls -l alive.sh
 
 
 
-!\[Проверка работы программы](screenshots/02\_script\_running.png)
+![Проверка работы программы](screenshots/02_script_running.png)
 
 
 
@@ -108,7 +108,7 @@ ls -l alive.sh
 
 
 
-\## 3. Запуск долгоживущего процесса
+## 3. Запуск долгоживущего процесса
 
 
 
@@ -118,7 +118,7 @@ ls -l alive.sh
 
 ```bash
 
-nohup ./alive.sh > stdout.log 2> stderr.log < /dev/null \&
+nohup ./alive.sh > stdout.log 2> stderr.log < /dev/null &
 
 ```
 
@@ -128,17 +128,17 @@ nohup ./alive.sh > stdout.log 2> stderr.log < /dev/null \&
 
 
 
-\- `nohup` — устанавливает игнорирование сигнала SIGHUP.
+- `nohup` — устанавливает игнорирование сигнала SIGHUP.
 
-\- `./alive.sh` — запускает тестовую программу.
+- `./alive.sh` — запускает тестовую программу.
 
-\- `> stdout.log` — перенаправляет стандартный вывод в файл.
+- `> stdout.log` — перенаправляет стандартный вывод в файл.
 
-\- `2> stderr.log` — перенаправляет стандартный поток ошибок в отдельный файл.
+- `2> stderr.log` — перенаправляет стандартный поток ошибок в отдельный файл.
 
-\- `< /dev/null` — перенаправляет стандартный ввод из /dev/null.
+- `< /dev/null` — перенаправляет стандартный ввод из /dev/null.
 
-\- `\&` — запускает процесс в фоновом режиме.
+- `&` — запускает процесс в фоновом режиме.
 
 
 
@@ -180,11 +180,11 @@ ps -p $(cat alive.pid) -o pid,ppid,stat,lstart,etime,cmd
 
 
 
-!\[Запуск фонового процесса](screenshots/03\_background\_process.png)
+![Запуск фонового процесса](screenshots/03_background_process.png)
 
 
 
-\## 4. Проверка работы после отключения от сервера
+## 4. Проверка работы после отключения от сервера
 
 
 
@@ -218,7 +218,7 @@ ssh -p 2223 alexandra@127.0.0.1
 
 ```bash
 
-cd \~/long-process-lab
+cd ~/long-process-lab
 
 cat alive.pid
 
@@ -256,19 +256,19 @@ ps -p $(cat alive.pid) -o pid,ppid,stat,lstart,etime,cmd
 
 
 
-!\[Проверка после повторного подключения](screenshots/04\_process\_after\_reconnect.png)
+![Проверка после повторного подключения](screenshots/04_process_after_reconnect.png)
 
 
 
-\## 5. Задание со звёздочкой
+## 5. Задание со звёздочкой
 
 
 
-\### 5.1. Работа в фоновом режиме
+### 5.1. Работа в фоновом режиме
 
 
 
-Фоновый запуск программы обеспечивается символом `\&`.
+Фоновый запуск программы обеспечивается символом `&`.
 
 
 
@@ -276,7 +276,7 @@ ps -p $(cat alive.pid) -o pid,ppid,stat,lstart,etime,cmd
 
 
 
-\### 5.2. Перенаправление stdout и stderr
+### 5.2. Перенаправление stdout и stderr
 
 
 
@@ -336,11 +336,11 @@ ls -l /proc/$(cat alive.pid)/fd
 
 
 
-!\[Перенаправление потоков](screenshots/05\_output\_redirection.png)
+![Перенаправление потоков](screenshots/05_output_redirection.png)
 
 
 
-\### 5.3. Чтение вывода работающего процесса
+### 5.3. Чтение вывода работающего процесса
 
 
 
@@ -384,11 +384,11 @@ ps -p $(cat alive.pid) -o pid,ppid,stat,lstart,etime,cmd
 
 
 
-!\[Чтение вывода в реальном времени](screenshots/06\_live\_output.png)
+![Чтение вывода в реальном времени](screenshots/06_live_output.png)
 
 
 
-\## 6. Завершение процесса
+## 6. Завершение процесса
 
 
 
@@ -416,5 +416,7 @@ kill $(cat alive.pid)
 
 
 
-!\[Завершение процесса](screenshots/07\_process\_termination.png)
+![Завершение процесса](screenshots/07_process_termination.png)
+
+
 
